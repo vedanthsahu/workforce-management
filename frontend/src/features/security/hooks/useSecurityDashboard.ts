@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getApiErrorMessage } from "@/lib/apiError";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 import { securityService } from "../services/security.service";
@@ -13,11 +13,8 @@ const PAGE_SIZE = 10;
 /**
  * Drives the whole Security Dashboard page.
  *
- * GET /guest-visits returns the stat-card `summary` AND the table `items` in
- * one response, so a single fetch covers both. The endpoint itself isn't
- * paginated (no `page`/`total_pages` in the response), so pagination here is
- * done client-side over the fetched batch (up to `limit`, default 100).
- * If visit volume ever exceeds that, switch to real `offset`-based paging.
+ * GET /guest-visits returns the stat-card `summary` and one page of table
+ * `items`, so a single fetch covers both. Paging is done by the server.
  */
 export const useSecurityDashboard = () => {
   const { user, isLoading: authLoading } = useAuthContext();
@@ -34,6 +31,8 @@ export const useSecurityDashboard = () => {
   const debouncedSearch = useDebouncedValue(search, 350);
 
   const [page, setPage] = useState(1);
+  const [totalVisitors, setTotalVisitors] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -67,19 +66,21 @@ export const useSecurityDashboard = () => {
         visit_scope: "CURRENT",
         site_id: selectedSiteId,
         search: debouncedSearch || undefined,
-        limit: 100,
-        offset: 0,
+        limit: PAGE_SIZE,
+        page,
       });
 
       setSummary(mapApiSummary(res.summary));
       setVisitors(res.items.map(mapApiGuestVisitToVisitor));
+      setTotalVisitors(res.pagination?.total ?? res.summary.total);
+      setTotalPages(Math.max(1, res.pagination?.total_pages ?? 1));
     } catch (err) {
       console.error("Error fetching guest visits", err);
       setError(getApiErrorMessage(err, "We couldn't load the visitor dashboard. Please try again."));
     } finally {
       if (!silent) setLoading(false);
     }
-  }, [selectedSiteId, debouncedSearch]);
+  }, [selectedSiteId, debouncedSearch, page]);
 
   const refreshInBackground = useCallback(
     () => fetchGuestVisits({ silent: true }),
@@ -98,24 +99,16 @@ export const useSecurityDashboard = () => {
     setPage(1);
   }, [debouncedSearch, selectedSiteId]);
 
-  // ── Client-side pagination over the fetched batch ────────────────────────
-  const total = visitors.length;
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const pageStart = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
-  const pageEnd = Math.min(page * PAGE_SIZE, total);
-
-  const pagedVisitors = useMemo(
-    () => visitors.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
-    [visitors, page]
-  );
+  const pageStart = totalVisitors === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const pageEnd = Math.min(page * PAGE_SIZE, totalVisitors);
 
   return {
     summary,
     sites,
     selectedSiteId,
     setSelectedSiteId,
-    expectedVisitors: pagedVisitors,
-    totalVisitors: total,
+    expectedVisitors: visitors,
+    totalVisitors,
     totalPages,
     page,
     setPage,

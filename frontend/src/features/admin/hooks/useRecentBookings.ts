@@ -6,7 +6,7 @@ import { mapActivitiesToRecent } from "../utils/dashboard.utils";
 import { fetchActivityPolicy } from "@/features/configuration/services/configuration.service";
 import type { RecentBooking } from "../types/admin.types";
 
-export function useRecentBookings() {
+export function useRecentBookings(date?: string) {
   const [recentBookings, setRecentBookings] = useState<RecentBooking[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -17,7 +17,7 @@ export function useRecentBookings() {
     // Row count is Configuration → Recent Activity Table Record Count. If that
     // lookup fails, show every activity rather than an arbitrary cut-off.
     Promise.all([
-      adminService.getAdminActivities(),
+      adminService.getAdminActivities(date ? { date } : undefined),
       fetchActivityPolicy().catch((err) => {
         console.error("Failed to load activity policy", err);
         return null;
@@ -36,7 +36,7 @@ export function useRecentBookings() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [date]);
 
   return { recentBookings, loading };
 }
