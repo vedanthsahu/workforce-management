@@ -14,7 +14,7 @@ export const usersService = {
   async getUsers(params?: GetUsersParams): Promise<ApiUsersResponse> {
     const { data } = await axiosInstance.get("/admin/users", {
       params,
-      paramsSerializer: (p: Record<string, unknown>) => {
+      paramsSerializer: (p) => {
         const usp = new URLSearchParams();
         Object.entries(p).forEach(([key, value]) => {
           if (value === undefined || value === null) return;
