@@ -24,7 +24,6 @@ logger = logging.getLogger(f"{LOGGER_NAME}.sso")
 
 MICROSOFT_GRAPH_BASE_URL = "https://graph.microsoft.com/v1.0"
 MICROSOFT_TOKEN_BASE_URL = "https://login.microsoftonline.com"
-GATEWAY_SSO_LOGIN_URL = "https://apps.solugenix.com/sso/auth/login"
 MICROSOFT_CONNECT_TIMEOUT_SECONDS = 2
 MICROSOFT_RESPONSE_TIMEOUT_SECONDS = 20
 STATE_TTL_SECONDS = 600
@@ -111,7 +110,7 @@ def build_auth_url() -> tuple[str, str]:
 
 
 def build_gateway_sso_url() -> str:
-    """Create the apps.solugenix.com SSO gateway login URL.
+    """Create the login URL of the optional SSO gateway.
 
     redirectUI points back at this backend's own gateway callback
     (/auth/sso-gateway-callback), same as build_auth_url's redirect_uri
@@ -120,7 +119,7 @@ def build_gateway_sso_url() -> str:
     settings = get_settings()
     redirect_ui = f"{settings.backend_base_url}/auth/sso-gateway-callback"
     query = urlencode({"redirectUI": redirect_ui})
-    return f"{GATEWAY_SSO_LOGIN_URL}?{query}"
+    return f"{settings.gateway_sso_login_url}?{query}"
 
 
 def exchange_code_for_token(code: str) -> dict[str, str]:
@@ -303,7 +302,7 @@ def verify_id_token(id_token: str) -> dict[str, Any]:
 
 
 def decode_gateway_token(token: str) -> dict[str, str]:
-    """Decode the apps.solugenix.com SSO gateway's wrapper token.
+    """Decode the SSO gateway's wrapper token.
 
     The wrapper is HS256-signed with a secret this service does not hold, so
     its signature cannot be verified here. Trust is established downstream

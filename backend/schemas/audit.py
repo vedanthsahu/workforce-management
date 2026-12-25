@@ -44,8 +44,8 @@ class AuditLogListItemResponse(BaseModel):
             "example": {
                 "id": "22",
                 "actor_user_id": "7",
-                "actor_name": "Ankitha Kulal",
-                "actor_email": "ankitha.kulal@solugenix.com",
+                "actor_name": "Alex Walker",
+                "actor_email": "alex.walker@example.com",
                 "actor_role": "TENANT_ADMIN",
                 "action": "building.created",
                 "module": "LOCATION",
@@ -159,8 +159,8 @@ class AuditLogDetailResponse(BaseModel):
             "example": {
                 "id": "22",
                 "actor_user_id": "7",
-                "actor_name": "Ankitha Kulal",
-                "actor_email": "ankitha.kulal@solugenix.com",
+                "actor_name": "Alex Walker",
+                "actor_email": "alex.walker@example.com",
                 "actor_role": "TENANT_ADMIN",
                 "action": "building.created",
                 "module": "LOCATION",

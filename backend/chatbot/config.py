@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     ENABLE_ELK_CONVERSATION_LOGS: bool = False
     ELASTICSEARCH_URL: str = "http://localhost:9200"
     ELASTICSEARCH_CONVERSATION_INDEX: str = (
-        "logs-efacility-chatbot-conversations-default"
+        "logs-seatbook-chatbot-conversations-default"
     )
     ELASTICSEARCH_TIMEOUT_SECONDS: float = 2.0
     ADMIN_API_TOKEN: str = ""

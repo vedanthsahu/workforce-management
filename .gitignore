@@ -1,7 +1,7 @@
 # =========================
 # Python bytecode/cache
 # =========================
-__pycache__/*
+__pycache__/
 *.pyc
 *.py[cod]
 *$py.class
@@ -123,17 +123,14 @@ site/
 # Optional: Docker overrides
 # =========================
 docker-compose.override.yml
-# Added by ggshield
+
+# ggshield (secret scanner)
 .cache_ggshield
-__pycache__/
-*.pyc
-.env
 
-
+# =========================
+# Node
+# =========================
 node_modules/
 
-# Personal/engineering-context files -- kept locally, shared when needed,
-# not meant to be pushed.
+# Private notes, never published
 dev-notes/
-docs/
-backend/docs.zip

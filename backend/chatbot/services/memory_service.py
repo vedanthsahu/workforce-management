@@ -137,15 +137,15 @@ class MemoryService:
 
     @staticmethod
     def _session_key(session_id: Any) -> str:
-        return f"efacility:chat:session:{session_id}"
+        return f"seatbook:chat:session:{session_id}"
 
     @staticmethod
     def _context_key(session_id: Any) -> str:
-        return f"efacility:chat:context:{session_id}"
+        return f"seatbook:chat:context:{session_id}"
 
     @staticmethod
     def _conversation_key(session_id: Any) -> str:
-        return f"efacility:chat:conversation:{session_id}"
+        return f"seatbook:chat:conversation:{session_id}"
 
     @staticmethod
     def _ttl_seconds() -> int:

@@ -1,5 +1,5 @@
 """
-Deterministic Chat Engine for eFACiLiTY Seat Booking.
+Deterministic Chat Engine for SeatBook.
 
 No AI / LLM involved. Pure rule-based state machine.
 Each node knows exactly what input to expect and where to go next.
@@ -1177,7 +1177,7 @@ class ChatEngine:
             return await self._build_dynamic_menu(
                 session,
                 None,
-                f"Hello {session.user_name}! Welcome to eFACiLiTY Seat Booking.",
+                f"Hello {session.user_name}! Welcome to SeatBook.",
                 db,
             )
 

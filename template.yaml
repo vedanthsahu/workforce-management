@@ -87,8 +87,13 @@ Parameters:
 
   GatewaySsoHostname:
     Type: String
-    Description: Optional email domain that routes login through the apps.solugenix.com SSO gateway instead of direct Microsoft OAuth
-    Default: "solugenix.com"
+    Description: Optional email domain that routes login through an SSO gateway instead of direct Microsoft OAuth
+    Default: ""
+
+  GatewaySsoLoginUrl:
+    Type: String
+    Description: Login page of the optional SSO gateway
+    Default: ""
 
   JwtRefreshTokenTtl:
     Type: Number
@@ -215,6 +220,7 @@ Resources:
           FRONTEND_URL: !Ref FrontendUrl
           ADDITIONAL_FRONTEND_URLS: !Ref AdditionalFrontendUrls
           GATEWAY_SSO_HOSTNAME: !Ref GatewaySsoHostname
+          GATEWAY_SSO_LOGIN_URL: !Ref GatewaySsoLoginUrl
           SESSION_TTL: "3600"
 
           AWS_S3_BUCKET_NAME: !Ref S3BucketName

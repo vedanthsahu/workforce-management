@@ -17,8 +17,9 @@ Seat booking and workspace management system with an integrated chatbot assistan
 |-- backend/                              # API, including the mounted chatbot (backend/chatbot)
 |-- frontend/                             # UI
 |-- .env                                  # Backend configuration (local only)
-|-- pyproject.toml
-`-- requirements.txt
+|-- docs/                                 # Notes on open questions
+|-- template.yaml                         # AWS deployment (SAM)
+`-- pyproject.toml                        # Backend dependencies
 ```
 
 ## Local ports
@@ -47,7 +48,7 @@ Install dependencies if the virtual environment does not exist:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 ```
 
 ### 2. Frontend
@@ -98,7 +99,6 @@ npm run dev -- -H localhost -p 3000
 
 Open `http://localhost:3000`, sign in, and use the floating assistant button to open the chatbot.
 
-> `scripts/start-local.ps1` predates the chatbot being merged into the main app and still references a separate `efacility-chatbot/` service that no longer exists in this repository — don't use it until it's updated to the three-step process above.
 
 ## Verify the services
 
@@ -137,6 +137,17 @@ Check `HTTP_PROXY`, `HTTPS_PROXY`, and `ALL_PROXY`. A stale proxy prevents the b
 - Confirm the backend is healthy (`/health`).
 - Hard-refresh the browser after restarting the backend.
 
+## Tests
+
+```powershell
+uv sync
+uv run pytest backend/tests
+Set-Location frontend
+npx tsc --noEmit
+```
+
+The tests need no database or cloud account.
+
 ## Production build
 
 ```powershell
@@ -147,12 +158,10 @@ npm run start
 
 ## Security
 
-A zero-trust API security audit was completed; see `dev-notes/backend/api_security_audit.md` (kept out of version control — personal/engineering-context notes, not meant to be pushed) for the full findings register. Fixed so far:
+Protections worth knowing about:
 
 - **CSRF on cookie-authenticated mutations** — `backend/core/csrf_protection.py` rejects any `POST`/`PATCH`/`PUT`/`DELETE` whose `Origin` (falling back to `Referer`) is present and not an allowed frontend origin.
 - **Stored XSS via uploaded floor-layout SVGs** — `backend/core/storage.py`'s `validate_svg_file` now parses uploads with a hardened XML parser (`defusedxml`) and rejects anything outside an explicit element/attribute allowlist, instead of pattern-matching a denylist that known bypasses (`onbegin=`, `<animate>` abuse, entity-encoded `javascript:` URIs) could route around.
 - **Booking-window rules bypassed on modify** — creating a booking enforced "not in the past" and "within the max advance-days policy," but modifying one didn't re-check the *new* date. `validate_booking_window()` in `backend/services/booking_service.py` is now shared by both create and modify.
-
-Still open (see the audit for full detail, evidence, and suggested fixes): authorization decided by hard-coded role names rather than the permission/group catalog, the SSO gateway's token-trust model, and the database runtime role's privilege scope.
 
 Do not commit `.env` files, access tokens, refresh tokens, client secrets, or cloud credentials.

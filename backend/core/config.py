@@ -122,15 +122,17 @@ class Settings(BaseSettings):
     layout_cutover_enabled: bool = True
     layout_cutover_interval_minutes: int = 5
 
-    # Which login email domain (if any) gets routed to apps.solugenix.com's
-    # SSO gateway (see /auth/login) instead of the direct Microsoft OAuth
+    # Which login email domain (if any) gets routed to an SSO
+    # gateway (see /auth/login) instead of the direct Microsoft OAuth
     # flow. Unset/empty by default -- safe-merged: every email uses the
     # direct flow against this tenant's own CLIENT_ID/TENANT_ID. Set to a
-    # real domain (e.g. "solugenix.com") only once the gateway's target
+    # real domain (e.g. "example.com") only once the gateway's target
     # tenant is meant to be split off and actually has data. DB-driven,
     # per-tenant routing (storing domains on the tenants table) is a
     # planned future replacement for this -- skipped for now.
     gateway_sso_hostname: str | None = None
+    # Login page of that gateway. Without it, the direct flow is used.
+    gateway_sso_login_url: str | None = None
 
     app_log_level: str = "INFO"
     app_trace_functions: bool = False

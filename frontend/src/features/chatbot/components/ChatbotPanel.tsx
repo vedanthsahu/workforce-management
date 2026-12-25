@@ -543,7 +543,7 @@ export function ChatbotPanel() {
           <div className="chat-header-info">
             <div className="bot-avatar"><AssistantIcon /></div>
             <div>
-              <p className="bot-name">eFACiLiTY Assistant</p>
+              <p className="bot-name">SeatBook Assistant</p>
               <p className="bot-status"><span className="status-dot" />{isLoading ? 'Thinking...' : 'Online'} <span className="status-separator">•</span> Seat Booking</p>
             </div>
           </div>
@@ -559,7 +559,7 @@ export function ChatbotPanel() {
             <div className="name-input-screen">
               <div className="welcome-illustration">
                 <div className="welcome-icon">Hi</div>
-                <h3>Welcome to eFACiLiTY</h3>
+                <h3>Welcome to SeatBook</h3>
                 <p>Book your workspace seat in seconds</p>
               </div>
               <form onSubmit={startSession} className="name-form">
@@ -1261,7 +1261,7 @@ function QuickBookRow({ label, value }: { label: string; value: string }) {
   return <div className="qb-detail-row"><span className="qb-label">{label}</span><span className="qb-value">{value}</span></div>;
 }
 
-// The main-menu welcome: "Hello <name>! Welcome to eFACiLiTY Seat Booking."
+// The main-menu welcome: "Hello <name>! Welcome to SeatBook."
 function isGreetingMessage(value?: string) {
   return !!value && /^Hello .+! Welcome to /i.test(value);
 }

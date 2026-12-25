@@ -1373,8 +1373,8 @@ def search_users(
     # The email column is compared in its word-normalized form (non-
     # alphanumeric -> space, see the WHERE clause below), so the query must
     # go through the exact same normalization -- otherwise a query that
-    # still has its punctuation (e.g. "alen.walker@sgxdev.com") can never
-    # match "alen walker sgxdev com" and email search silently finds nothing
+    # still has its punctuation (e.g. "alex.walker@example.com") can never
+    # match "alex walker example com" and email search silently finds nothing
     # for anything but a single bare word.
     email_search_text = sql_escape(re.sub(r"[^a-z0-9]+", " ", normalized).strip())
 
@@ -1394,7 +1394,7 @@ def search_users(
                         LIKE '%% ' || %s || '%%'
                  -- Email, word-prefix matched the same way as full_name --
                  -- non-alphanumeric characters (., @, _, -) count as word
-                 -- breaks, so "gowda" matches "chandana.gowda@company.com".
+                 -- breaks, so "walker" matches "alex.walker@example.com".
                  OR (' ' || regexp_replace(lower(coalesce(au.email, '')), '[^a-z0-9]+', ' ', 'g'))
                         LIKE '%% ' || %s || '%%'
                  OR lower(coalesce(au.employee_id, ''))

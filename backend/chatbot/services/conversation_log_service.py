@@ -38,19 +38,19 @@ class ConversationLogService:
             "@timestamp": datetime.now(UTC).isoformat(),
             "message": message_text,
             "log": {"level": "info"},
-            "service": {"name": "efacility-chatbot"},
+            "service": {"name": "seatbook-chatbot"},
             "event": {
-                "dataset": "efacility.chatbot.conversation",
+                "dataset": "seatbook.chatbot.conversation",
                 "kind": "event",
                 "category": ["web"],
                 "type": ["info"],
             },
             "data_stream": {
                 "type": "logs",
-                "dataset": "efacility-chatbot.conversations",
+                "dataset": "seatbook-chatbot.conversations",
                 "namespace": "default",
             },
-            "resource": "efacility-chatbot",
+            "resource": "seatbook-chatbot",
             "content": message_text,
             "session_id": str(session_id),
             "tenant_id": tenant_id,
@@ -59,7 +59,7 @@ class ConversationLogService:
             "message_type": message_type,
             "node": node,
             "message_text": message_text,
-            "source": "efacility-chatbot",
+            "source": "seatbook-chatbot",
         }
         await memory_service.append_conversation_event(session_id, event)
         await self._index_event(event)

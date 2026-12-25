@@ -45,10 +45,10 @@ class FakeConnection:
 
 BOOKED_ROW = {
     "user_id": "38",
-    "full_name": "Nagarjuna Padiri",
-    "email": "nagarjuna.padiri@sgxdev.com",
+    "full_name": "Alex Walker",
+    "email": "alex.walker@example.com",
     "team_id": "38",
-    "team_name": "GDO - Engineering - Automation & AI",
+    "team_name": "Engineering",
     "booking_id": "662",
     "seat_id": "3470",
     "source_channel": "WEB",
@@ -68,10 +68,10 @@ BOOKED_ROW = {
 
 UNBOOKED_ROW = {
     "user_id": "36",
-    "full_name": "Chandana N M",
-    "email": "chandana.gowda@solugenix.com",
+    "full_name": "Sam Rivers",
+    "email": "sam.rivers@example.com",
     "team_id": "38",
-    "team_name": "GDO - Engineering - Automation & AI",
+    "team_name": "Engineering",
     "booking_id": None,
     "seat_id": None,
     "source_channel": None,
@@ -232,14 +232,14 @@ class SearchTeamMembersRepositoryTests(unittest.TestCase):
             conn,
             tenant_id="3",
             user_id="36",
-            search_text="nagarjuna",
+            search_text="walker",
             limit=20,
         )
 
         sql, params = cursor.executions[0]
         self.assertIn("WHERE tm_target.user_id = %s", sql)
         self.assertIn("AND u.status = 'ACTIVE'", sql)
-        self.assertEqual(params, ("nagarjuna", "36", "3", "nagarjuna", "nagarjuna", 20))
+        self.assertEqual(params, ("walker", "36", "3", "walker", "walker", 20))
 
     def test_include_inactive_drops_status_filter(self) -> None:
         cursor = FakeCursor(fetchall_result=[])

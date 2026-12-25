@@ -66,13 +66,13 @@ MICROSOFT_PROVIDER = "MICROSOFT"
 def auth_login(email: str | None = None):
     """Start login. One entry point for both SSO paths -- decides
     direct-vs-gateway based on the EMAIL DOMAIN typed into the login form
-    (there's one single deployed frontend; no separate sgxdev/solugenix
-    URLs to route by).
+    (there's one single deployed frontend; no separate URL
+    per company to route by).
 
     Compares the submitted email's domain against GATEWAY_SSO_HOSTNAME:
-    a match redirects into apps.solugenix.com's SSO gateway (tenant 4).
+    a match redirects into the SSO gateway, if GATEWAY_SSO_LOGIN_URL is set.
     Unset/empty GATEWAY_SSO_HOSTNAME (the default), or no/malformed email,
-    falls through to the direct Microsoft OAuth flow below (tenant 3) --
+    falls through to the direct Microsoft OAuth flow below --
     safe-merged by default, separate only once that env var is set.
 
     Future: this domain->flow decision is meant to move into the tenants
@@ -83,7 +83,7 @@ def auth_login(email: str | None = None):
     settings = get_settings()
     gateway_hostname = settings.gateway_sso_hostname
 
-    if gateway_hostname and email and "@" in email:
+    if gateway_hostname and settings.gateway_sso_login_url and email and "@" in email:
         email_domain = email.rsplit("@", 1)[-1].strip().lower()
         if email_domain == gateway_hostname:
             return RedirectResponse(url=build_gateway_sso_url(), status_code=status.HTTP_302_FOUND)
@@ -307,7 +307,7 @@ def auth_sso_gateway_callback(
     conn: Annotated[PGConnection, Depends(get_db)],
     token: str | None = None,
 ):
-    """Callback for apps.solugenix.com's SSO gateway (the redirectUI target).
+    """Callback for the optional SSO gateway (the redirectUI target).
 
     The gateway wraps Microsoft sign-in behind its own HS256 token, signed
     with a secret this service does not hold. Trust is established

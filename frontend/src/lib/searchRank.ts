@@ -3,8 +3,8 @@
  * lists. Lower is a better match; `null` means no match (row should be filtered out).
  * Word-prefix matching only -- no mid-word/fuzzy matching, so "rence" still does
  * NOT match "Conference Speakerphone". A query may match the start of ANY word
- * in `text`, not just the first one, so for "Chandana Gowda": "chandana",
- * "gowda", and "chandana gowda" all match, while "handana" or "owda" do not.
+ * in `text`, not just the first one, so for "Alex Walker": "alex",
+ * "walker", and "alex walker" all match, while "lex" or "alker" do not.
  *
  * The rank is the 0-based index of the earliest word the query matched, so
  * results are ordered by word position, not just "matched vs. didn't" --
